@@ -39,14 +39,14 @@ class PlaytakStable implements ChatBackend, GameBackend, OnlineBackend {
     
         this.ws = new WebSocket("wss://playtak.com/ws", "binary");
 
-        window.onbeforeunload = () => {console.log("closing connection"); this.ws?.close()}
+        window.onbeforeunload = () => {console.log("closing connection"); this.disconnect()}
     
         this.ws.onmessage = ({data}) => {
             this.messageChain = this.messageChain.then(() => data.text()).then((s) => this.handle_msg(s))
         } 
     
-        this.ws.onclose = this.handle_close
-        this.ws.onerror = this.handle_error
+        this.ws.onclose = (e) => this.handle_close(e)
+        this.ws.onerror = (e) => this.handle_error(e)
         this.heartbeat = setInterval(() => this.ping(), 10_000);
         return true
     }
@@ -331,8 +331,12 @@ class PlaytakStable implements ChatBackend, GameBackend, OnlineBackend {
             addMsg(this.username, cmd[1].slice(1, -1), msg.slice(6 + cmd[1].length))    
         }
 
-
+            
         else if (msg.startsWith("Message ")) {
+            if (msg == "Message You've logged in from another window. Disconnecting") {
+                this.connected = false
+                this.ws = undefined
+            }
             addToast(msg.slice(8), false)
         } else if (msg.startsWith("Error ")) {
             addToast(msg.slice(6), true)
@@ -360,13 +364,21 @@ class PlaytakStable implements ChatBackend, GameBackend, OnlineBackend {
     }
 
     handle_close(e: any) {
-        console.log("connection closed")
+        if (this.connected) {
+            //unexpected close
+            console.log("connection closed unexpectedly!")
+            addToast("Server disconnected, attempting to reconnect", true)
+            this.connected = false
+            this.ws = undefined
+
+            this.attempt_login(this.username, this.password)
+        }
         clearInterval(this.heartbeat)
         this.heartbeat = -1
-        disconnect()
     }
 
     handle_error(e: any) {
+        console.log(e)
         addToast("Error in server connection!", true)
     }
 

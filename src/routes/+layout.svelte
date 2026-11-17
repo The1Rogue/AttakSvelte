@@ -37,7 +37,7 @@
 		}
 		goto("/newGame")
 	}
-
+	
 </script>
 
 <svelte:window bind:outerWidth={w}/>
@@ -287,6 +287,7 @@ header > :not(div):hover {
 	bottom: 10%;
 	left: 50%;
 	transform: translate(-50%, 0);
+	z-index: 101;
 }
 
 .toast {
@@ -295,7 +296,6 @@ header > :not(div):hover {
 	padding: 3px 10px;
 	border-radius: 20px;
 	background: var(--notif);
-	z-index: 101;
 	color: var(--text_dark)
 }
 
