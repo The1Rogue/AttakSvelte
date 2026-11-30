@@ -281,12 +281,12 @@ export class Game {
     sendMove(move: number) {
         this.currentView++
         this.history.push(move)
+        this.highlightMove(move)
         this.backend.send_move(move, this)
 
         if (this.timer < 0) {
             this.timer = window.setInterval(this.tick.bind(this), 1000)
         }
-        this.highlightMove(move)
     }
 
     addMove(move: number) {
@@ -330,11 +330,7 @@ export class Game {
             this.reserve_flats = [this.data.flats, this.data.flats]
             this.reserve_caps = [this.data.caps, this.data.caps]
 
-            this.pieces = new Array(this.data.flats * 2 + this.data.caps * 2).fill(0).map((_, i) => {
-                let type = i < this.data.caps * 2 ? PieceType.Cap : PieceType.Flat
-                return {id: i, type: type, selected: false, position: -1, height: 0}
-            })
-
+            this.pieces.forEach(piece => {piece.position = -1; piece.height = 0, piece.type &= 2})
             this.board = new Array(8 * 8).fill(0).map(_ => [])
         }
 
@@ -342,7 +338,7 @@ export class Game {
             this.reserve_flats = [this.startPos.flats[0], this.startPos.flats[1]]
             this.reserve_caps = [this.startPos.caps[0], this.startPos.caps[1]]
 
-            this.pieces = new Array(this.startPos.pieces.length).fill(0).map((_, i) => {return Object.assign({}, this.startPos.pieces[i])})
+            this.pieces.forEach((piece, i) => Object.assign(piece, this.startPos.pieces[i]))
             this.board = new Array(8 * 8).fill(0).map((_, i) => {return Object.assign([], this.startPos.board[i])})
         }
 
@@ -835,7 +831,6 @@ export class Game {
     }
 
     getPTN(): string {
-        //TODO opening header,
         let opening = ["no-swap", "swap", "double black stack"][this.data.opening]
         let komi = (this.data.halfkomi & 1) == 1 ? `${this.data.halfkomi >> 1}.5` : (this.data.halfkomi >> 1).toString()
         let str = `[Player1 "${this.data.p1}"]\n[Player2 "${this.data.p2}"]\n[Size "${this.data.size}"]\n[Komi "${komi}"]

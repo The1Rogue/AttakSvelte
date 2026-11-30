@@ -1,6 +1,6 @@
 <script lang="ts">
     import { addToast } from "$lib/ui/toast.svelte";
-    import { settings, theme, builtInThemes } from "$lib/theme.svelte";
+    import { settings, theme, builtInThemes, importNinjaTheme } from "$lib/theme.svelte";
     import Miniboard from "$lib/ingame/miniboard.svelte";
     import ColorPicker from "$lib/ui/colorPicker.svelte";
     import { onNavigate } from "$app/navigation";
@@ -35,6 +35,8 @@
             {/each}
         </select>
 
+        <button class="presets rounded_button" onclick={(evt) => navigator.clipboard.readText().then((text) => importNinjaTheme(text))}>Import PTN Ninja theme</button>
+
         <details>
             <summary>UI</summary>
             <label>Primary <ColorPicker bind:color={theme.ui.primary} /></label>
@@ -58,7 +60,6 @@
         
         <details>
             <summary>Board</summary>
-
             <label>Board Style <select class="rounded_button" bind:value={theme.board.style}>
                 <option value={0}>Blank</option>
                 <option value={-1}>Diamonds Small</option>
@@ -81,7 +82,7 @@
 
     <div class="category ui_panel">
         <h2>Settings</h2>
-
+        <label>3D Board <input type="checkbox" bind:checked={settings.threed}/></label>
         <label>Animation speed <div><input style="" type="range" min=0 max=500 step=25 bind:value={settings.animation_speed}/> {settings.animation_speed}ms</div></label>
         <label>Fast inputs <div class="material-symbols-outlined" title="use ptn ninja style fast inputs.
 allows for faster moves, but is more prone to misclicks"><input type="checkbox" bind:checked={settings.fast_moves}/> help</div></label>

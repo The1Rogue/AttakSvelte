@@ -1,8 +1,18 @@
 <script lang="ts">
     let { game, small } = $props()
     import { moveString } from "$lib/ingame/game.svelte"
+    import Board3D from "./board3d.svelte";
     import Board from "./board.svelte";
     import GameInfo from "./gameInfo.svelte";
+
+    import moveSound from "$lib/assets/move.mp3"
+    import timeSound from "$lib/assets/time.mp3"
+    import endSound from "$lib/assets/end.mp3"
+    import { settings } from "$lib/theme.svelte";
+
+    const moveAudio = new Audio(moveSound)
+    const endAudio = new Audio(endSound)
+    const timeAudio = new Audio(timeSound)
 
     let startply = game.startPos == undefined ? 0 : game.startPos.ply
 
@@ -35,6 +45,22 @@
         }
     }
 
+    let c = 0;
+    $effect(() => {
+        game.currentView
+        if (c < 1) {c+=1; return}
+        if (!moveAudio.ended) {
+            moveAudio.fastSeek(0)
+        }
+        moveAudio.play()
+    })
+
+    $effect(() => {
+        if (game.gameState != 0) {
+            endAudio.play()
+        };
+    })
+
 </script>
 
 <div class="holder" style:--size={game.data.size} style:flex-direction={small ? "column": "row-reverse"} tabindex=0 onkeydown={onKeyDown}>
@@ -55,7 +81,11 @@
                 {#if showMenu}
                     <GameInfo game={game} hide={() => {showMenu = false}}/>
                 {/if}
-                <Board game={game}/>
+                {#if settings.threed}
+                    <Board3D game={game}/>
+                {:else}
+                    <Board game={game}/>
+                {/if}
             </div>
         </div>
     </div>

@@ -56,6 +56,7 @@ type Theme = {
 }
 
 type Settings = {
+    threed: boolean
     animation_speed: number //ms
     fast_moves: boolean
 }
@@ -250,6 +251,61 @@ const defaultSettings: Settings = {
 }
 
 
+function parseHexColor(str: String): Color {
+    str = str.substring(1)
+    let l = str.length
+
+    let c = [0,0,0,255]
+    if (l <= 4) {
+        for (let i = 0; i<l; i++) {
+            c[i] = parseInt(str[i], 16) * 16
+        }
+    } else {
+        for (let i = 0; i<l; i+=2) {
+            c[i>>1] = parseInt(str.substring(i,i+2), 16)
+        }
+    }
+    return c
+}
+
+
+export function importNinjaTheme(str: String) {
+    let obj = JSON.parse(str)
+
+    theme.ui.primary = parseHexColor(obj.colors.primary)
+    theme.ui.secondary = parseHexColor(obj.colors.secondary)
+    theme.ui.ui = parseHexColor(obj.colors.ui)
+    theme.ui.accent = parseHexColor(obj.colors.accent)
+    theme.ui.panel = parseHexColor(obj.colors.panel)
+    theme.ui.text_light = parseHexColor(obj.colors.textLight)
+    theme.ui.text_dark = parseHexColor(obj.colors.textDark)
+
+    theme.pieces.border_width = obj.vars["piece-border-width"]
+    theme.pieces.white = parseHexColor(obj.colors.player1flat)
+    theme.pieces.white_border = parseHexColor(obj.colors.player1border)
+    theme.pieces.black = parseHexColor(obj.colors.player2flat)
+    theme.pieces.black_border = parseHexColor(obj.colors.player2border)
+    theme.pieces.shadow = parseHexColor(obj.colors.umbra)
+
+    // theme.board.style
+    theme.board.checker = obj.boardChecker
+    theme.board.light = parseHexColor(obj.colors.board1)
+    theme.board.dark = parseHexColor(obj.colors.board2)
+    theme.board.reserves = parseHexColor(obj.colors.board3)
+
+    theme.board.rings = obj.rings
+    theme.board.ring_opacity = obj.vars["rings-opacity"] * 100
+    theme.board.ring1 = parseHexColor(obj.colors.ring1)
+    theme.board.ring2 = parseHexColor(obj.colors.ring2)
+    theme.board.ring3 = parseHexColor(obj.colors.ring3)
+    theme.board.ring4 = parseHexColor(obj.colors.ring4)
+}
+
+// {"id":"tak-champs-2026","name":"Tak Champs 2026","boardStyle":"grid1","boardChecker":false,"vars":{"piece-border-width":1,"rings-opacity":1},"rings":3,"fromCenter":true,"colors":{
+// "primary":"#d6c083","secondary":"#292b2f","ui":"#3c424b","accent":"#1f2429","panel":"#6b707899","board1":"#7d8e9e","board2":"#343a45","board3":"#314961",
+// "player1":"#d1d1d1","player1road":"#dedede","player1flat":"#dedcd3","player1special":"#dedcd3","player1border":"#000000","player2":"#000000","player2road":"#000000","player2flat":"#3a3c40","player2special":"#3a3c40","player2border":"#000000",
+// "textLight":"#ffffffe6","textDark":"#000000ff","umbra":"#00000040","ring1":"#647a9c","ring2":"#b0a587","ring3":"#8f9da8","ring4":"#7d8e9e"}}
+
 
 // const attakClassic = '{"id":"attak-classic","boardStyle":"grid2","boardChecker":false,"rings":0,"vars":{"piece-border-width":1,"rings-opacity":0.25},"colors":{"primary":"#44b383","secondary":"#222a61","ui":"#2a2a2a","accent":"#394d9e","panel":"#0000007F","board1":"#3f50a6","board2":"#949494","board3":"#222a61","player1":"#d4d4d4","player1road":"#d4d4d4","player1flat":"#d4d4d4","player1special":"#d4d4d4","player1border":"#999999","player2":"#2a2a2a","player2road":"#2a2a2a","player2flat":"#555555","player2special":"#555555","player2border":"#2a2a2a","ring1":"#ffffff38","ring2":"#ffffff88","ring3":"#ffffffcc","ring4":"#ffffffff","textLight":"#fafafac0","textDark":"#212121cd","umbra":"#0000007F"},"fromCenter":false,"name":"AttakClassic","board3Dark":true}'
 // const walnut_bak = '{"id":"walnut","boardStyle":"blank","boardChecker":true,"vars":{"piece-border-width":2,"rings-opacity":1},"colors":{"primary":"#79a65d","secondary":"#332525","ui":"#5e3a20","accent":"#452915","panel":"#876b55cc","board1":"#734e32","board2":"#66452c","board3":"#734e3257","player1":"#ffffff","player1road":"#ffffff","player1flat":"#ffffff","player1special":"#ffffff","player1border":"#3b3b3b","player2":"#121212","player2road":"#1a1a1a","player2flat":"#3d3d3d","player2special":"#3d3d3d","player2border":"#141414","textLight":"#ffffffcc","textDark":"#171717cc","umbra":"#00000033","bg":"#332525ff","panelOpaque":"#876b55ff","panelOpaqueHover":"#9d8674ff","panelClear":"#876b5500","panelClearHover":"#9d867400","player1clear":"#ffffff00","player2clear":"#12121200","ring1":"#70564c47","ring2":"#694c3687","ring3":"#785f4c57","ring4":"#ffffffff"},"primaryDark":true,"secondaryDark":true,"board1Dark":true,"board2Dark":true,"isDark":true,"accentDark":true,"panelDark":true,"player1Dark":false,"player2Dark":true,"fromCenter":false,"rings":0,"name":"Walnut"}'
@@ -272,4 +328,3 @@ if (t != null) {
 } else {
     localStorage.setItem("settings", JSON.stringify(defaultSettings))
 }
-

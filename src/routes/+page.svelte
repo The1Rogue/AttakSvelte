@@ -4,7 +4,7 @@
     import Events from '$lib/ui/tourneys.svelte'
     import Login from "$lib/ui/login.svelte"
     
-    import { addGame, isConnected } from '$lib/backends/connector.svelte'; 
+    import { ACTIVE_BACKEND, addGame } from '$lib/backends/connector.svelte'; 
     import Board from '$lib/ingame/board.svelte';
     import { daily } from '$lib/backends/puzzles.svelte';
 
@@ -13,7 +13,7 @@
 
 
 <div class="main">
-    {#if isConnected()}
+    {#if ACTIVE_BACKEND.connected}
         <Seeks/>
     {:else}
         <Login/>
