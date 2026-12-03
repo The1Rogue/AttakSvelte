@@ -246,6 +246,7 @@ const themeWalnut: Theme = {
 
 
 const defaultSettings: Settings = {
+    threed: false,
     animation_speed: 150,
     fast_moves: false,
 }

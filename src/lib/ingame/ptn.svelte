@@ -1,7 +1,9 @@
 <script lang="ts">
     let { game, small } = $props()
     import { moveString } from "$lib/ingame/game.svelte"
-    import Board3D from "./board3d.svelte";
+    import { Canvas } from '@threlte/core'
+
+    import Board3D from "$lib/ingame/board3d.svelte";
     import Board from "./board.svelte";
     import GameInfo from "./gameInfo.svelte";
 
@@ -14,7 +16,7 @@
     const endAudio = new Audio(endSound)
     const timeAudio = new Audio(timeSound)
 
-    let startply = game.startPos == undefined ? 0 : game.startPos.ply
+    let startply = $derived(game.startPos == undefined ? 0 : game.startPos.ply)
 
     let showMenu = $derived(game.gameState > 0)
     let timew = $derived((game.timew / 60000 | 0) + ":" + ("" + ((game.timew / 1000 | 0) % 60)).padStart(2, "0"))
@@ -82,7 +84,11 @@
                     <GameInfo game={game} hide={() => {showMenu = false}}/>
                 {/if}
                 {#if settings.threed}
+                <div class="panel3D">
+                <Canvas>
                     <Board3D game={game}/>
+                </Canvas>
+                </div>
                 {:else}
                     <Board game={game}/>
                 {/if}
@@ -96,6 +102,7 @@
                 <button class="material-symbols-outlined rounded_button" style:background={["", "#5397f4", "#9F7F00", ""][game.undoReq]} onclick={() => undoButton()}>undo</button>
                 <button class="material-symbols-outlined rounded_button" onclick={() => game.backend.resign(game)}>flag</button>
                 <button class="material-symbols-outlined rounded_button" style:background={["", "#5397f4", "#9F7F00", ""][game.drawReq]} onclick={() => drawButton()}>handshake</button>
+                <button class="material-symbols-outlined rounded_button" onclick={() => console.log("beep")}>more_time</button>
             </div>
             {/if}
         </div>
@@ -162,6 +169,14 @@
         position: relative;
         aspect-ratio: calc(var(--size) / (var(--size) + .75));
         width: 100%;
+    }
+    
+    .panel3D {
+        height: 100%;
+        background: var(--panel);
+        border-radius: 0 0 5px 5px;
+        border: solid var(--primary);
+        border-width: 0 1px 1px;
     }
 
     .head {
