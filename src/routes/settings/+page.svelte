@@ -82,10 +82,18 @@
 
     <div class="category ui_panel">
         <h2>Settings</h2>
-        <label>3D Board <input type="checkbox" bind:checked={settings.threed}/></label>
+
         <label>Animation speed <div><input style="" type="range" min=0 max=500 step=25 bind:value={settings.animation_speed}/> {settings.animation_speed}ms</div></label>
         <label>Fast inputs <div class="material-symbols-outlined" title="use ptn ninja style fast inputs.
 allows for faster moves, but is more prone to misclicks"><input type="checkbox" bind:checked={settings.fast_moves}/> help</div></label>
+
+        <details>
+            <summary>3D settings</summary>
+            <label>Enable 3D <input type="checkbox" bind:checked={settings.threed.enabled}/></label>
+            <label>Fov <div><input style="" type="range" min=0 max=120 step=5 bind:value={settings.threed.fov}/> {settings.threed.fov}°</div></label>
+        </details>
+
+    
 
         <!-- <Settings settings={settings} /> -->
     </div>

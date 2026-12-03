@@ -83,7 +83,7 @@
                 {#if showMenu}
                     <GameInfo game={game} hide={() => {showMenu = false}}/>
                 {/if}
-                {#if settings.threed}
+                {#if settings.threed.enabled}
                 <div class="panel3D">
                 <Canvas>
                     <Board3D game={game}/>

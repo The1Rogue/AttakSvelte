@@ -56,9 +56,12 @@ type Theme = {
 }
 
 type Settings = {
-    threed: boolean
-    animation_speed: number //ms
-    fast_moves: boolean
+    threed: {
+        enabled: boolean,
+        fov: number,
+    },
+    animation_speed: number, //ms
+    fast_moves: boolean,
 }
 
 
@@ -246,7 +249,10 @@ const themeWalnut: Theme = {
 
 
 const defaultSettings: Settings = {
-    threed: false,
+    threed: {
+        enabled: false,
+        fov: 50
+    },
     animation_speed: 150,
     fast_moves: false,
 }

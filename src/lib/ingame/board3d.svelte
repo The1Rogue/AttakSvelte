@@ -2,7 +2,7 @@
 <script>
     import { T } from '@threlte/core'
     import { interactivity, OrbitControls } from "@threlte/extras"
-    import { colorString, theme } from "$lib/theme.svelte";
+    import { colorString, settings, theme } from "$lib/theme.svelte";
     import { Shape } from "three" 
     import { Text } from '@threlte/extras'
 
@@ -48,18 +48,33 @@
 
 </script>
 
-
-<T.PerspectiveCamera
+{#if settings.threed.fov == 0}
+<T.OrthographicCamera
     makeDefault
     position={[1, game.data.size + 1, - game.data.size-1]}
+    zoom={200 / game.data.size**.5}
 >
     <OrbitControls
         maxPolarAngle={Math.PI/2 - .1}
-        minDistance={2}
-        maxDistance={20}
+        minZoom={50}
+        maxZoom={500}
+        enablePan={false}
+    />
+</T.OrthographicCamera>
+{:else}
+<T.PerspectiveCamera
+    makeDefault
+    position={[1, game.data.size + 1, - game.data.size-1]}
+    fov={settings.threed.fov}
+>
+    <OrbitControls
+        maxPolarAngle={Math.PI/2 - .1}
+        minDistance={100/settings.threed.fov}
+        maxDistance={1000/settings.threed.fov}
         enablePan={false}
     />
 </T.PerspectiveCamera>
+{/if}
 
 <T.DirectionalLight args={["#FFFFFF", 1.5]} position={[0, 10, -1]} />
 <T.AmbientLight args={["#FFFFFF", 1.25]}/>
@@ -68,9 +83,9 @@
 {#each {length: game.data.size}, c}
     {#each {length: game.data.size}, r}
         <T.Mesh 
-            position={[game.data.size/2 - c - .5, -pieceHeight-.001, r - game.data.size/2 + .5]}
-            onclick={() => game.clickPile(c, r)}
-            oncontextmenu={() => game.rclickPile(c, r)}
+            position={[c - game.data.size/2 + .5, -pieceHeight-.002, r - game.data.size/2 + .5]}
+            onclick={() => game.clickPile(game.data.size - c - 1, r)}
+            oncontextmenu={() => game.rclickPile(game.data.size - c - 1, r)}
         >
             <T.BoxGeometry args={[1, pieceHeight, 1]}/>
             <T.MeshStandardMaterial color={
