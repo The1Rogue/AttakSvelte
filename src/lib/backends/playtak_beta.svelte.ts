@@ -39,14 +39,14 @@ class PlaytakBeta implements ChatBackend, GameBackend, OnlineBackend {
     
         this.ws = new WebSocket("wss://beta.playtak.com/ws", "binary");
 
-        window.onbeforeunload = () => {console.log("closing connection"); this.ws?.close()}
+        window.onbeforeunload = () => {console.log("closing connection"); this.disconnect()}
     
         this.ws.onmessage = ({data}) => {
             this.messageChain = this.messageChain.then(() => data.text()).then((s) => this.handle_msg(s))
         } 
     
-        this.ws.onclose = this.handle_close
-        this.ws.onerror = this.handle_error
+        this.ws.onclose = (e) => this.handle_close(e)
+        this.ws.onerror = (e) => this.handle_error(e)
         this.heartbeat = setInterval(() => this.ping(), 10_000);
         return true
     }
@@ -55,6 +55,10 @@ class PlaytakBeta implements ChatBackend, GameBackend, OnlineBackend {
         this.connected = false
         this.ws?.send("quit")
         this.ws = undefined
+    }
+
+    is_connected(): boolean {
+        this.ws != undefined && this.ws.readyState != WebSocket.CLOSED
     }
 
     requestGame(game: GameData) {
@@ -333,6 +337,10 @@ class PlaytakBeta implements ChatBackend, GameBackend, OnlineBackend {
 
 
         else if (msg.startsWith("Message ")) {
+            if (msg == "Message You've logged in from another window. Disconnecting") {
+                this.connected = false
+                this.ws = undefined
+            }
             addToast(msg.slice(8), false)
         } else if (msg.startsWith("Error ")) {
             addToast(msg.slice(6), true)
@@ -348,28 +356,34 @@ class PlaytakBeta implements ChatBackend, GameBackend, OnlineBackend {
             this.disconnect()
         }
 
-
         else if (msg.startsWith("OnlinePlayers ")) {
             this.online = msg.slice(msg.indexOf("[") + 1, -1).split(", ").map((x) => x.slice(1,-1));
         }
-        //Online
-        //OnlinePlayers
 
         else if (msg == "Password changed") {
             addToast("Password Changed Successfully!", false)
         }
-
-
     }
 
     handle_close(e: any) {
-        console.log("connection closed")
         clearInterval(this.heartbeat)
         this.heartbeat = -1
-        disconnect()
+
+        if (this.connected) {
+            //unexpected close
+            console.log("connection closed unexpectedly!")
+            addToast("Server disconnected, attempting to reconnect", true)
+            this.connected = false
+            this.ws = undefined
+
+            this.attempt_login(this.username, this.password)
+        } else {
+            this.username = ""
+        }
     }
 
     handle_error(e: any) {
+        console.log(e)
         addToast("Error in server connection!", true)
     }
 
@@ -420,7 +434,7 @@ class PlaytakBeta implements ChatBackend, GameBackend, OnlineBackend {
         let url = "https://api.beta.playtak.com/v1/games-history?limit=50"
         for (let [option, value] of Object.entries(options)) {
             if (value != "") {
-                url += `&${option}=${value}`            
+                url += `&${option}=${typeof value == "string" ? value.replaceAll("%", "%25") : value}`
             }
         }
         

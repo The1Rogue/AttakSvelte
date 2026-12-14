@@ -7,7 +7,7 @@
 	import Chat from '$lib/chat/chatTab.svelte';
 	import { toasts } from '$lib/ui/toast.svelte';
 	import { theme, settings, colorString } from "$lib/theme.svelte"
-	import { ACTIVE_BACKEND, connect, disconnect, games, getUsername, isConnected, timeString } from "$lib/backends/connector.svelte"
+	import { ACTIVE_BACKEND, connect, disconnect, games, isConnected, timeString } from "$lib/backends/connector.svelte"
 
 	import { fade } from "svelte/transition";
 	import { page } from '$app/state';
@@ -112,7 +112,7 @@
 		</a>
 
 		<button onclick={disconnect}>
-				{getUsername()}
+				{ACTIVE_BACKEND.username}
 		</button>
 	{:else}
 		<button onclick={() => menu = !menu} class="material-symbols-outlined">menu</button>

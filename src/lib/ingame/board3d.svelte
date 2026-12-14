@@ -1,5 +1,5 @@
 
-<script>
+<script lang="ts">
     import { T } from '@threlte/core'
     import { interactivity, OrbitControls } from "@threlte/extras"
     import { colorString, settings, theme } from "$lib/theme.svelte";
@@ -76,7 +76,7 @@
 </T.PerspectiveCamera>
 {/if}
 
-<T.DirectionalLight args={["#FFFFFF", 1.5]} position={[0, 10, -1]} />
+<T.DirectionalLight args={["#FFFFFF", 1.5]} castShadow position={[2, 10, 1]}/>
 <T.AmbientLight args={["#FFFFFF", 1.25]}/>
 
 
@@ -86,6 +86,7 @@
             position={[c - game.data.size/2 + .5, -pieceHeight-.002, r - game.data.size/2 + .5]}
             onclick={() => game.clickPile(game.data.size - c - 1, r)}
             oncontextmenu={() => game.rclickPile(game.data.size - c - 1, r)}
+            receiveShadow
         >
             <T.BoxGeometry args={[1, pieceHeight, 1]}/>
             <T.MeshStandardMaterial color={
@@ -97,6 +98,7 @@
         <T.Mesh 
             position={[c - game.data.size/2 + .5, -pieceHeight/2, r - game.data.size/2 + .5]}
             rotation.x={-Math.PI/2}
+            receiveShadow
         >
             <T.ShapeGeometry args={[boardsq]}/>
             <T.MeshStandardMaterial color={

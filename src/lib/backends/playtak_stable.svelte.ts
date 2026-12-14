@@ -36,7 +36,7 @@ class PlaytakStable implements ChatBackend, GameBackend, OnlineBackend {
         this.username = username
         this.password = password
         if (this.ws != undefined && this.ws.readyState != WebSocket.CLOSED) { return false }
-    
+
         this.ws = new WebSocket("wss://playtak.com/ws", "binary");
 
         window.onbeforeunload = () => {console.log("closing connection"); this.disconnect()}
@@ -55,6 +55,10 @@ class PlaytakStable implements ChatBackend, GameBackend, OnlineBackend {
         this.connected = false
         this.ws?.send("quit")
         this.ws = undefined
+    }
+
+    is_connected(): boolean {
+        this.ws != undefined && this.ws.readyState != WebSocket.CLOSED
     }
 
     requestGame(game: GameData) {
@@ -364,6 +368,9 @@ class PlaytakStable implements ChatBackend, GameBackend, OnlineBackend {
     }
 
     handle_close(e: any) {
+        clearInterval(this.heartbeat)
+        this.heartbeat = -1
+        
         if (this.connected) {
             //unexpected close
             console.log("connection closed unexpectedly!")
@@ -372,9 +379,9 @@ class PlaytakStable implements ChatBackend, GameBackend, OnlineBackend {
             this.ws = undefined
 
             this.attempt_login(this.username, this.password)
+        } else {
+            this.username = ""
         }
-        clearInterval(this.heartbeat)
-        this.heartbeat = -1
     }
 
     handle_error(e: any) {
@@ -387,8 +394,6 @@ class PlaytakStable implements ChatBackend, GameBackend, OnlineBackend {
     }
 
     async get_rating(user: string) {
-        // if (!Capacitor.isNativePlatform()) {return 0}
-
         if (user.startsWith("Guest")) {
             return 0
         }
@@ -431,7 +436,7 @@ class PlaytakStable implements ChatBackend, GameBackend, OnlineBackend {
         let url = "https://api.playtak.com/v1/games-history?limit=50"
         for (let [option, value] of Object.entries(options)) {
             if (value != "") {
-                url += `&${option}=${value}`            
+                url += `&${option}=${typeof value == "string" ? value.replaceAll("%", "%25") : value}`
             }
         }
         

@@ -29,6 +29,8 @@
             }
         } else if (endDate != "") {
             options.date = `<${Date.parse(endDate)}`
+        } else {
+            options.date = ""
         }
 
         gamesPromise = get_history(options)

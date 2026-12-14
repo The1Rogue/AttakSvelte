@@ -40,7 +40,7 @@
     rotation={[[0,0,0],[0, -Math.PI/2 * ((i&1)-.5), Math.PI/2],[Math.PI/2,0,0]][piece.type]}
     onclick={(evt) => {if (piece.position < 0) {evt.stopPropagation(); game.clickReserve(piece.type)}}}
     oncontextmenu={(evt) => {if (piece.position < 0) {evt.stopPropagation(); game.rclickReserve()}}}
-
+    castShadow
 >
     {#if piece.type == 2}
         <T.ExtrudeGeometry args={[circle, {
@@ -53,10 +53,15 @@
             bevelSegments: 3,
         }]}/>
     {:else}
-        <RoundedBoxGeometry args={[pieceWidth, pieceHeight, pieceWidth]} radius={pieceHeight/6} />
+        <RoundedBoxGeometry args={[pieceWidth, pieceHeight, pieceWidth]} radius={pieceHeight/6}  />
     {/if}
 
-    <T.MeshStandardMaterial color={[colorString(theme.pieces.white), colorString(theme.pieces.black)][i&1]}/>
+    <T.MeshStandardMaterial
+        color={[colorString(theme.pieces.white), colorString(theme.pieces.black)][i&1]}
+        metalness={0}
+        roughness={.6}
+        flatShading={true}
+        />
 
     {#if game.highlight.includes(i)}
         {#key $size}

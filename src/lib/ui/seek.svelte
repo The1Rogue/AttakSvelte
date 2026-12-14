@@ -16,7 +16,7 @@
     {#await ratingPromise}
         (???)
     {:then rating}
-        ({rating})
+        ({Math.trunc(rating)})
     {:catch error}
         ( - )
     {/await}

@@ -42,7 +42,9 @@
 <svelte:window bind:outerHeight={h} bind:outerWidth={w}/>
 
 <div class="holder">
-    {#if games.length <=1 }
+    {#if games.length == 0}
+    <p>You should be redirected to the home page, if not, click <a href="/">[here]</a></p>
+    {:else if games.length == 1 }
     <PTN game={games[0]} small={ratio <= 1}></PTN>
     {:else if ratio > 1.2} 
     <!-- perhaps we can extend this beyond 2 dynamically (.6 ratio per game or smth) though not really required-->

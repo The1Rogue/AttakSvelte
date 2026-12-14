@@ -47,10 +47,11 @@
         }
     }
 
-    let c = 0;
+    let load_move = false //prevents the sound from playing just because this came into view
+    let load_end = false
     $effect(() => {
         game.currentView
-        if (c < 1) {c+=1; return}
+        if (!load_move) {load_move = true; return}
         if (!moveAudio.ended) {
             moveAudio.fastSeek(0)
         }
@@ -58,6 +59,8 @@
     })
 
     $effect(() => {
+        game.gameState
+        if (!load_end) {load_end = true; return}
         if (game.gameState != 0) {
             endAudio.play()
         };
