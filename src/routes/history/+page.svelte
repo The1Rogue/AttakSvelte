@@ -12,7 +12,8 @@
         type: "",
         size: "",
         komi: "",
-        date: ""
+        date: "",
+        page: 0
     })
 
     let startDate = $state("")
@@ -39,9 +40,13 @@
 </script>
 
 <div class="holder">
-
     <details>
-    <summary><i class="material-symbols-outlined">filter_list</i>Filters</summary>
+    <summary>
+        <i class="material-symbols-outlined">filter_list</i>Filters 
+        <button class="rounded_button material-symbols-outlined" onclick={() => {options.page += 1; applyFilters()}}>keyboard_arrow_right</button>
+        <b>page: {options.page}</b>
+        <button class="rounded_button material-symbols-outlined" onclick={() => {if (options.page == 0) {return}; options.page -= 1; applyFilters()}}>keyboard_arrow_left</button>
+    </summary>
     <div class="filters">
     <label class="input_label">ID: <input type=text bind:value={options.id}/></label>
         
@@ -104,27 +109,29 @@
 
     <br/>
 
-    <button class="rounded_button" onclick={() => applyFilters()}>Search</button>
+    <button class="rounded_button" onclick={() => {options.page = 0; applyFilters()}}>Search</button>
     </div>
     </details>
 
+    <div class="entries list ui_panel" style:--columns=5>
     {#await gamesPromise}
         <p>Loading...</p>
     {:then games}
-        <div class="entries list ui_panel" style:--columns=5>
         {#each games as game, i}
             <GameEntry game={game} odd={(i & 1) == 1}/>
         {/each}
-        </div>
     {/await}
-</div>
+    </div>
 
+
+</div>
 
 <style>
     .holder {
-        margin: 2em 0;
+        height: calc(100% - 2em);
+        padding: 1em 0;
         display: flex;
-        gap: 2em;
+        gap: 1em 2em;
         justify-content: center;
         align-items: flex-start;
         background: var(--secondary);
@@ -154,11 +161,22 @@
     summary {
         list-style: none;
         margin: .25em 0;
+        button {
+            float: right;
+            margin: 0 0 0 .5rem
+        }
+        b {
+            float: right;
+            margin: .25em 0 0 .5rem;
+        }
     }
 
     .entries {
         gap: .1em 0;
         background: var(--ui);
+        overflow-y: scroll;
+        height: calc(100% - 20px);
+        min-width: 30vw;
     }
 
     @media(max-width: 45em) {
