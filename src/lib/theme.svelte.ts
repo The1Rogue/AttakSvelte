@@ -294,7 +294,7 @@ export function importNinjaTheme(str: String) {
     theme.pieces.black_border = parseHexColor(obj.colors.player2border)
     theme.pieces.shadow = parseHexColor(obj.colors.umbra)
 
-    // theme.board.style
+    theme.board.style = ["diamonds3", "diamonds2", "diamonds1", "blank", "grid1", "grid2", "grid3"].indexOf(obj.boardStyle) - 3
     theme.board.checker = obj.boardChecker
     theme.board.light = parseHexColor(obj.colors.board1)
     theme.board.dark = parseHexColor(obj.colors.board2)

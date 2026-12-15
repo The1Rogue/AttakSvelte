@@ -5,6 +5,8 @@
     import ColorPicker from "$lib/ui/colorPicker.svelte";
     import { onNavigate } from "$app/navigation";
     import { ACTIVE_BACKEND } from "$lib/backends/connector.svelte"
+    import { Canvas } from "@threlte/core";
+    import Miniboard3d from "$lib/ingame/miniboard3d.svelte";
 
     let oldPass = $state("")
     let newPass = $state("")
@@ -24,7 +26,15 @@
 <div class="settings">  
     <div class="category ui_panel">
         <div class="miniboard">
-            <Miniboard/>
+            {#if settings.threed.enabled}
+                <div class="board">
+                    <Canvas>
+                        <Miniboard3d/>
+                    </Canvas>
+                </div>
+            {:else}
+                <Miniboard/>
+            {/if}
         </div>
         <h2>Theme</h2>
 
@@ -184,6 +194,14 @@ allows for faster moves, but is more prone to misclicks"><input type="checkbox" 
             height: 100%;
             vertical-align:-.5em;
         }
+    }
+
+    .board {
+        background: var(--panel);
+        aspect-ratio: 1;
+        max-height: 100%;
+        max-width: 100%;
+
     }
 
 </style>
