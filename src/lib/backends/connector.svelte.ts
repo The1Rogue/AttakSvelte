@@ -6,7 +6,6 @@ import { playtakBetaBackend } from "./playtak_beta.svelte"
 
 import startSound from "$lib/assets/start.mp3"
 import { playtakStableBackend } from "./playtak_stable.svelte"
-// import { TEI_Backend } from "./TEI.svelte"
 
 const startAudio = new Audio(startSound)
 
@@ -57,6 +56,7 @@ export interface OnlineBackend {
 
     attempt_login: (username: string, password: string) => boolean,
     disconnect: () => void,
+    is_connected: () => boolean,
 
     acceptGame: (id: number) => void,
     spectate: (id: number) => void,
@@ -74,6 +74,7 @@ export interface GameBackend {
     requestUndo: (game: Game, retract: boolean) => void,
     requestDraw: (game: Game, retract: boolean) => void,
     resign: (game: Game) => void,
+    give_time: (game: Game) => void,
 }
 
 
@@ -90,7 +91,7 @@ export function getUsername(): string {
 }
 
 export function isConnected(): boolean {
-    return ACTIVE_BACKEND.connected
+    return ACTIVE_BACKEND.is_connected()
 }
 
 export function connect(username: string, password: string) {
@@ -205,22 +206,3 @@ export function timeString(data: GameData): String {
 
     return s
 }
-
-
-// TEI_Backend.requestGame({
-//     p1: "ME",
-//     p2: "ENGINE",
-//     size: 6,
-//     time: 0,
-//     inc: 0,
-//     scaling_inc: false,
-//     extra: 0,
-//     trigger: 0,
-//     color: Color.Black,
-//     halfkomi: 4,
-//     opening: Opening.Swap,
-//     flats: 30,
-//     caps: 1,
-//     rated: false,
-//     tourney: false
-// })

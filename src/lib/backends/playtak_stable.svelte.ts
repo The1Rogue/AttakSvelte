@@ -107,6 +107,10 @@ class PlaytakStable implements ChatBackend, GameBackend, OnlineBackend {
         this.ws?.send(`Game#${game.data.id} Resign`)
     }
 
+    give_time(game: Game) {
+        this.ws?.send(`Game#${game.data.id} GiveTime`)
+    }
+
     shout(msg: string) {
         this.ws?.send(`Shout ${msg}`)
     }

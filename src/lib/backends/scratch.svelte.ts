@@ -41,6 +41,7 @@ class ScratchBackend implements GameBackend {
         game.end((game.currentPly() & 1) == 0 ? 7 : 6)
     }
     
+    give_time(game: Game) {}
 }
 
 export const scratchBackend = new ScratchBackend()

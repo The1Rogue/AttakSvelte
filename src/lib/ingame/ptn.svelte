@@ -105,7 +105,7 @@
                 <button class="material-symbols-outlined rounded_button" style:background={["", "#5397f4", "#9F7F00", ""][game.undoReq]} onclick={() => undoButton()}>undo</button>
                 <button class="material-symbols-outlined rounded_button" onclick={() => game.backend.resign(game)}>flag</button>
                 <button class="material-symbols-outlined rounded_button" style:background={["", "#5397f4", "#9F7F00", ""][game.drawReq]} onclick={() => drawButton()}>handshake</button>
-                <button class="material-symbols-outlined rounded_button" onclick={() => console.log("beep")}>more_time</button>
+                <button class="material-symbols-outlined rounded_button" onclick={() => game.backend.give_time(game)}>more_time</button>
             </div>
             {/if}
         </div>

@@ -40,6 +40,7 @@ class PuzzleBackend implements GameBackend {
     resign(game: Game) {
         //TODO!
     }
+    give_time(game: Game) {}
 }
 
 export const puzzleBackend = new PuzzleBackend()
