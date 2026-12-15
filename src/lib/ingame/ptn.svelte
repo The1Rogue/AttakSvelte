@@ -70,7 +70,7 @@
 
 <div class="holder" style:--size={game.data.size} style:flex-direction={small ? "column": "row-reverse"} tabindex=0 onkeydown={onKeyDown}>
     <div class="left">
-        <div class="slot">
+        <div class="slot" style={settings.threed.enabled ? "width: auto" : ""}>
             <div class="head">
                 {#if game.timew > 0 || game.timeb > 0}
                     <p class={["pwhite", (game.currentPly() & 1) == 0 ? "active" : ""]}>{game.data.p1} - {timew}</p>
@@ -82,15 +82,15 @@
                 <i class="fill-primary material-symbols-outlined" onclick={() => showMenu = !showMenu}>menu</i>
             </div>
 
-            <div class="board">
+            <div class="board" style={settings.threed.enabled ? "height: calc(100% - var(--head))" : ""}>
                 {#if showMenu}
                     <GameInfo game={game} hide={() => {showMenu = false}}/>
                 {/if}
                 {#if settings.threed.enabled}
                 <div class="panel3D">
-                <Canvas>
-                    <Board3D game={game}/>
-                </Canvas>
+                    <Canvas>
+                        <Board3D game={game}/>
+                    </Canvas>
                 </div>
                 {:else}
                     <Board game={game}/>
@@ -170,7 +170,7 @@
 
     .board {
         position: relative;
-        aspect-ratio: calc(var(--size) / (var(--size) + .75));
+        /* aspect-ratio: calc(var(--size) / (var(--size) + .75)); */
         width: 100%;
     }
     

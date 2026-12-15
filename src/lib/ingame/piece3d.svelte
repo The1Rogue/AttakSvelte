@@ -41,6 +41,7 @@
     onclick={(evt) => {if (piece.position < 0) {evt.stopPropagation(); game.clickReserve(piece.type)}}}
     oncontextmenu={(evt) => {if (piece.position < 0) {evt.stopPropagation(); game.rclickReserve()}}}
     castShadow
+    receiveShadow
 >
     {#if piece.type == 2}
         <T.ExtrudeGeometry args={[circle, {
