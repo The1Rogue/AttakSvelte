@@ -116,6 +116,7 @@
         border-radius: 15%;
         height: 2.2em;
         width: 2.2em;
+        border: solid 1px var(--accent)
     }
 
     .slider {

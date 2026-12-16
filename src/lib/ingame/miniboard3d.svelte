@@ -32,12 +32,14 @@
     function sqColor(c, r) {
         let base = theme.board.checker && ((c^r) & 1) == 0 ? theme.board.dark : theme.board.light
         let ring = Math.max(c, r) + 1
-        let opacity = ring <= theme.board.rings ? theme.board.ring_opacity/100 : 0
+        let overlay = theme.board["ring"+ring]
+        let opacity = ring <= theme.board.rings ? (theme.board.ring_opacity/100) * (overlay[3]/255) : 0
 
         let color = [0,0,0,0]
-        for (let i=0; i<4; i++) {
-            color[i] = (theme.board["ring"+ring][i] * opacity + base[i] * (1-opacity))
+        for (let i=0; i<3; i++) {
+            color[i] = Math.round(overlay[i] * opacity + base[i] * (1-opacity))
         }
+        color[3] = 255
         return colorString(color)
     }
 
@@ -101,7 +103,6 @@
     <T.ShapeGeometry args={[boardsq]}/>
     <T.MeshStandardMaterial color={sqColor(1, 0)}/>
 </T.Mesh>
-
 
 <T.Mesh position={[.5, 0, .5]} rotation={[0, 0, 0]} castShadow receiveShadow>
     <RoundedBoxGeometry args={[pieceWidth, pieceHeight, pieceWidth]} radius={pieceHeight/6}  />

@@ -83,11 +83,12 @@
             <label>Board Primary <ColorPicker bind:color={theme.board.light} /></label>
             <label>Board Secondary <ColorPicker bind:color={theme.board.dark} /></label>
             <label>Board Tray <ColorPicker bind:color={theme.board.reserves} /></label>
+            <label>Rings <div><input type="range" min=0 max=4 step=1 bind:value={theme.board.rings}/>{theme.board.rings}</div></label>
+            <label>Ring Opacity <div><input type="range" min=0 max=100 step=1 bind:value={theme.board.ring_opacity}/>{theme.board.ring_opacity}%</div></label>
+            {#each {length: theme.board.rings}, i}
+                <label>Ring {i+1} <ColorPicker bind:color={theme.board["ring" + (1+i)]}/></label>
+            {/each}
         </details>
-
-
-
-        <!-- <Settings settings={theme} /> -->
     </div>
 
     <div class="category ui_panel">

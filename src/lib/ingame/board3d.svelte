@@ -37,12 +37,14 @@
     function sqColor(c, r) {
         let base = theme.board.checker && ((c^r) & 1) == 0 ? theme.board.dark : theme.board.light
         let ring = (Math.max(Math.trunc(Math.abs(game.data.size/2 - .5 - c)), Math.trunc(Math.abs(game.data.size/2 - .5 - r))) + 1)
-        let opacity = ring <= theme.board.rings ? theme.board.ring_opacity/100 : 0
+        let overlay = theme.board["ring"+ring]
+        let opacity = ring <= theme.board.rings ? (theme.board.ring_opacity/100) * (overlay[3]/255) : 0
 
         let color = [0,0,0,0]
-        for (let i=0; i<4; i++) {
-            color[i] = (theme.board["ring"+ring][i] * opacity + base[i] * (1-opacity))
+        for (let i=0; i<3; i++) {
+            color[i] = Math.round(overlay[i] * opacity + base[i] * (1-opacity))
         }
+        color[3] = 255
         return colorString(color)
     }
 
