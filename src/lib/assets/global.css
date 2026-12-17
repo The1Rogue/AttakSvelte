@@ -102,33 +102,33 @@ textarea {
     border-radius: 0;
 
     &:hover {
-        &::before {
-            width: 1.5em;
+        &::before, &::after {
+            width: 3em;
         }
         translate: 3em;
         background: var(--ui);
     }
 
-    &::before {
-        content: "start";
+    &::before, &::after {
+        content: "";
+
         position: absolute;
         right: 100%;
         top: 0;
         z-index: -1;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 2em;
-
+        
         overflow: hidden;
         height: 100%;
         width: 0;
         transition: width var(--anim_speed);
+    }
 
-        font-family: "Material Symbols Outlined";
-        background: var(--primary);
-        color: var(--text_dark);
+    &::before {
+        background-color: var(--primary);
+    }
+    &::after {
+        background-color: var(--text_dark);
+        mask: url('start.svg#icon') center no-repeat;
     }
 }
 
