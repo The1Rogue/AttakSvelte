@@ -1,7 +1,8 @@
 <script lang="ts">
     import type { GameData } from "$lib/backends/connector.svelte"
-    import { search, player_seeks, bot_seeks, ongoing, spectate, timeString } from "$lib/backends/connector.svelte";
+    import { search, player_seeks, bot_seeks, ongoing, spectate, timeString, ACTIVE_BACKEND } from "$lib/backends/connector.svelte";
 
+    import Login from "./login.svelte";
     import Seek from "$lib/ui/seek.svelte"
 
     import { goto } from '$app/navigation';
@@ -72,6 +73,7 @@
     </details>
     <details name="seeks" id="mainSeekTab" open style="--n: 2">
         <summary class="subitem tab">Lobby ({Object.keys(player_seeks).length} | {Object.keys(bot_seeks).length})</summary>
+        {#if ACTIVE_BACKEND.connected}
         <div class="list ui_panel" style:--columns=3>
             <h3 class="section">Player Games</h3>
             {#each Object.entries(player_seeks) as [i, seek] (i)}
@@ -87,6 +89,9 @@
                 <p>-</p>
             {/each} 
         </div>
+        {:else}
+            <Login/>
+        {/if}
     </details>
     <details name="seeks" style="--n: 3">
         <summary class="subitem tab">Spectate ({Object.keys(ongoing).length})</summary>

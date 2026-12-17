@@ -1,6 +1,5 @@
 
 <script lang="ts">
-    // import { attempt_connect } from "$lib/socket.svelte"
     import { connect } from "$lib/backends/connector.svelte";
 
     let registerState = $state(false)
@@ -41,7 +40,7 @@
 </script>
 
 
-<div class="loginholder"> 
+<div class="loginholder ui_panel"> 
     {#if registerState}
         <label class="input_label" for="username">
             Username:
@@ -75,11 +74,7 @@
 
 <style>
     .loginholder {
-        background: var(--panel);
-        color: var(--text_light);
-        border: 1px solid var(--ui);
         padding: 20px;
-        border-radius: 5px;
 
         display: flex;
         flex-direction: column;

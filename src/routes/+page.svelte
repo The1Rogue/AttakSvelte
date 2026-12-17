@@ -2,9 +2,8 @@
 <script lang="ts">
     import Seeks from '$lib/ui/seeks.svelte'
     import Events from '$lib/ui/tourneys.svelte'
-    import Login from "$lib/ui/login.svelte"
     
-    import { ACTIVE_BACKEND, addGame } from '$lib/backends/connector.svelte'; 
+    import { addGame } from '$lib/backends/connector.svelte'; 
     import Board from '$lib/ingame/board.svelte';
     import { daily } from '$lib/backends/puzzles.svelte';
 
@@ -13,11 +12,7 @@
 
 
 <div class="main">
-    {#if ACTIVE_BACKEND.connected}
-        <Seeks/>
-    {:else}
-        <Login/>
-    {/if}
+    <Seeks/>
     <Events/>
 
     <div class=daily onclick={() => addGame(daily)}>
