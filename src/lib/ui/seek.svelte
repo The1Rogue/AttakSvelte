@@ -35,9 +35,16 @@
             <Icon name="close"/>
         {/if}
         {#if seek.opening == 2}
-            <Icon name="dbs"/>
+            <b class=tag>dbs</b>
+        {/if}
+        {#if seek.flats != [10, 15, 21, 30, 40, 50][seek.size - 3]}
+            <b class=tag>flats: {seek.flats}</b>
+        {/if}
+        {#if seek.caps != (seek.size-3) >> 1}
+            <b class=tag>caps: {seek.caps}</b>
         {/if}
     </p>
+
     <p>{timeString(seek)}</p>
 </button>
 
@@ -46,5 +53,12 @@
         font-size: 1.2em;
         display: inline-block;
         vertical-align: bottom;
+    }
+
+    .tag {
+        border: solid 1px var(--primary);
+        border-radius: .5em;
+        background: var(--ui);
+        padding: 0 .1em;
     }
 </style>
