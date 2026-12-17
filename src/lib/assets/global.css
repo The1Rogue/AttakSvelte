@@ -128,7 +128,7 @@ textarea {
     }
     &::after {
         background-color: var(--text_dark);
-        mask: url('start.svg#icon') center no-repeat;
+        mask: url('/start.svg#icon') center no-repeat;
     }
 }
 
