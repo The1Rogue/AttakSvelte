@@ -9,9 +9,9 @@ class ScratchBackend implements GameBackend {
     send_move(move: number, game: Game) {
         let currentplayer = game.currentPly() & 1
         if (game.hasRoad(1 - currentplayer)) {
-            game.end(5 - currentplayer)
+            return game.end(5 - currentplayer)
         } else if (game.hasRoad(currentplayer)) {
-            game.end(4 + currentplayer)
+            return game.end(4 + currentplayer)
         }
 
         if ((game.reserve_flats[0] == 0 && game.reserve_caps[0] == 0) ||

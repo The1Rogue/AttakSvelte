@@ -207,11 +207,10 @@ export class Game {
 
     timew: number = $state(0)
     timeb: number = $state(0)
+    timerupdate: number = $state(Date.now())
 
     drawReq: number = $state(0)
     undoReq: number = $state(0)
-
-    timer: number = -1;
 
     highlight: Array<number> = $state([])
 
@@ -219,8 +218,8 @@ export class Game {
         this.data = info
         this.backend = backend
 
-        this.timew = info.time
-        this.timeb = info.time
+        this.timew = info.time * 1000
+        this.timeb = info.time * 1000
 
         this.startPos = startPos
         if (startPos == undefined) {
@@ -267,34 +266,18 @@ export class Game {
         }
     }
 
-    tick() {
-        if (this.gameState != GameState.Ongoing) {clearInterval(this.timer)}
-        if ((this.currentPly() & 1) == 0) {
-            if (this.timew > 10_000 && this.timew < 11_000) {timeAudio.play()}
-            this.timew = Math.max(0, this.timew - 1000)
-        } else {
-            if (this.timeb > 10_000 && this.timeb < 11_000) {timeAudio.play()}
-            this.timeb = Math.max(0, this.timeb - 1000)
-        }
-    }
-
     sendMove(move: number) {
+        this.timerupdate = Date.now()
         this.currentView++
         this.history.push(move)
         this.highlightMove(move)
         this.backend.send_move(move, this)
-
-        if (this.timer < 0) {
-            this.timer = window.setInterval(this.tick.bind(this), 1000)
-        }
     }
 
     addMove(move: number) {
+        this.timerupdate = Date.now()
         this.undoReq = 0
         this.history.push(move)
-        if (this.timer < 0) {
-            this.timer = window.setInterval(this.tick.bind(this), 1000)
-        }
 
         if (this.currentView == this.history.length - 1) {
             this.goto(this.history.length)
@@ -699,7 +682,6 @@ export class Game {
         this.deselect()
     }
 
-    
     rclickPile(x: number, y: number) {
         if (!this.canPlay()) {
             this.deselect()

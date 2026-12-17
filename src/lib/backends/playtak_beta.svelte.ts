@@ -298,9 +298,11 @@ class PlaytakBeta implements ChatBackend, GameBackend, OnlineBackend {
             if (cmd[1] == "P" || cmd[1] == "M") {
                 game.addMove(parseMove(cmd.slice(1)))
             } else if (cmd[1] == "Time") {
+                game.timerupdate = Date.now()
                 game.timew = 1000 * parseInt(cmd[2])
                 game.timeb = 1000 * parseInt(cmd[3])
             } else if (cmd[1] == "Timems") {
+                game.timerupdate = Date.now()
                 game.timew = parseInt(cmd[2])
                 game.timeb = parseInt(cmd[3])
             } else if (cmd[1] == "Over") {

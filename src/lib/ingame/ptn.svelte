@@ -12,16 +12,43 @@
     import endSound from "$lib/assets/end.mp3"
     import { settings } from "$lib/theme.svelte";
     import Icon from "$lib/ui/icon.svelte";
+    import { onMount } from "svelte";
 
     const moveAudio = new Audio(moveSound)
     const endAudio = new Audio(endSound)
     const timeAudio = new Audio(timeSound)
 
+    let now = $state(Date.now())
+    onMount(() => {
+		const interval = setInterval(() => {
+			now = Date.now();
+		}, 1000);
+
+		return () => {
+			clearInterval(interval);
+		};
+	});
+
     let startply = $derived(game.startPos == undefined ? 0 : game.startPos.ply)
 
     let showMenu = $derived(game.gameState > 0)
-    let timew = $derived((game.timew / 60000 | 0) + ":" + ("" + ((game.timew / 1000 | 0) % 60)).padStart(2, "0"))
-    let timeb = $derived((game.timeb / 60000 | 0) + ":" + ("" + ((game.timeb / 1000 | 0) % 60)).padStart(2, "0"))
+
+    let ongoing = $derived(game.history.length > 0 && game.gameState == 0)
+
+    let timew = $derived((game.currentPly() & 1) == 0 && ongoing ? game.timew - (now - game.timerupdate) : game.timew)
+    let timeb = $derived((game.currentPly() & 1) == 1 && ongoing ? game.timeb - (now - game.timerupdate) : game.timeb)
+
+    let timew_string = $derived((timew / 60000 | 0) + ":" + ("" + ((timew / 1000 | 0) % 60)).padStart(2, "0"))
+    let timeb_string = $derived((timeb / 60000 | 0) + ":" + ("" + ((timeb / 1000 | 0) % 60)).padStart(2, "0"))
+
+    let timew_low = $derived(timew < 10_000)
+    let timeb_low = $derived(timeb < 10_000)
+    $effect(() => {
+        if (timew_low || timeb_low) {
+            timeAudio.play()
+        }
+    })
+
 
     function undoButton() {
         if (game.history.length <= 0) {return}
@@ -74,8 +101,8 @@
         <div class="slot" style={settings.threed.enabled ? "width: auto" : ""}>
             <div class="head">
                 {#if game.timew > 0 || game.timeb > 0}
-                    <p class={["pwhite", (game.currentPly() & 1) == 0 ? "active" : ""]}>{game.data.p1} - {timew}</p>
-                    <p class={["pblack", (game.currentPly() & 1) == 1 ? "active" : ""]}>{timeb} - {game.data.p2}</p>
+                    <p class={["pwhite", (game.currentPly() & 1) == 0 ? "active" : ""]}>{game.data.p1} - {timew_string}</p>
+                    <p class={["pblack", (game.currentPly() & 1) == 1 ? "active" : ""]}>{timeb_string} - {game.data.p2}</p>
                 {:else}
                     <p class={["pwhite", (game.currentPly() & 1) == 0 ? "active" : ""]}>{game.data.p1}</p>
                     <p class={["pblack", (game.currentPly() & 1) == 1 ? "active" : ""]}>{game.data.p2}</p>
