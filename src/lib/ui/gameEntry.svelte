@@ -58,6 +58,9 @@
             g.addMove(parseMove(m.split(" ")))
         }
 
+        let ending = ["0-0", "1/2-1/2", "F-0", "0-F", "R-0", "0-R", "1-0", "0-1"].indexOf(game.result)
+        if (ending > 0) { g.end(ending) }
+
         addGame(g)
     }
 

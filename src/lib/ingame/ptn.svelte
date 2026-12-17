@@ -34,15 +34,16 @@
     let showMenu = $derived(game.gameState > 0)
 
     let ongoing = $derived(game.history.length > 0 && game.gameState == 0)
+    let diff = $derived(Math.max(0, now-game.timerupdate))
 
-    let timew = $derived((game.currentPly() & 1) == 0 && ongoing ? game.timew - (now - game.timerupdate) : game.timew)
-    let timeb = $derived((game.currentPly() & 1) == 1 && ongoing ? game.timeb - (now - game.timerupdate) : game.timeb)
+    let timew = $derived((game.currentPly() & 1) == 0 && ongoing ? game.timew - diff : game.timew)
+    let timeb = $derived((game.currentPly() & 1) == 1 && ongoing ? game.timeb - diff : game.timeb)
 
     let timew_string = $derived((timew / 60000 | 0) + ":" + ("" + ((timew / 1000 | 0) % 60)).padStart(2, "0"))
     let timeb_string = $derived((timeb / 60000 | 0) + ":" + ("" + ((timeb / 1000 | 0) % 60)).padStart(2, "0"))
 
-    let timew_low = $derived(timew < 10_000)
-    let timeb_low = $derived(timeb < 10_000)
+    let timew_low = $derived(timew < 10_000 && timew > 0)
+    let timeb_low = $derived(timeb < 10_000 && timeb > 0)
     $effect(() => {
         if (timew_low || timeb_low) {
             timeAudio.play()

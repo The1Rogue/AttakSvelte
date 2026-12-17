@@ -5,7 +5,7 @@ import { Capacitor } from '@capacitor/core';
 import type { GameBackend, ChatBackend, OnlineBackend } from "$lib/backends/connector.svelte"
 
 import { addDirect, addMsg, addRoom } from "$lib/chat/chats.svelte"
-import { player_seeks, bot_seeks, ongoing, addGame, getGame, disconnect, type GameData } from "$lib/backends/connector.svelte"
+import { player_seeks, bot_seeks, ongoing, addGame, getGame, type GameData, cleargames } from "$lib/backends/connector.svelte"
 import { Game } from "$lib/ingame/game.svelte"
 import { addToast } from "$lib/ui/toast.svelte"
 import { goto } from '$app/navigation';
@@ -372,6 +372,7 @@ class PlaytakBeta implements ChatBackend, GameBackend, OnlineBackend {
     }
 
     handle_close(e: any) {
+        cleargames()
         clearInterval(this.heartbeat)
         this.heartbeat = -1
 

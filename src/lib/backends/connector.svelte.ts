@@ -108,16 +108,26 @@ export function connect(username: string, password: string) {
 export function disconnect() {
     if (!ACTIVE_BACKEND.connected) { return }
 
-    games.length = 0
+    cleargames()
+    //clean rating cache?
+    ACTIVE_BACKEND.disconnect()
+}
+
+export function cleargames() {
+    let i=0;
+    while (i < games.length) {
+        if (games[i].backend == ACTIVE_BACKEND) {
+            games.splice(i, 1)
+        } else {
+            i++;
+        }
+    }
     for (const id in ongoing) {delete ongoing[id]}
     for (const id in player_seeks) {delete player_seeks[id]}
     for (const id in bot_seeks) {delete bot_seeks[id]}
-
-    //clean rating cache?
-    
-    goto("/")
-
-    ACTIVE_BACKEND.disconnect()
+    if ( games.length <= 0 ) {
+        goto("/")
+    }
 }
 
 export function addGame(game: Game) {
