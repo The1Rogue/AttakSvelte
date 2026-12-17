@@ -2,6 +2,7 @@
 <script lang="ts">
     import { chats } from "$lib/chat/chats.svelte"
     import Chat from "$lib/chat/chat.svelte"
+    import Icon from "$lib/ui/icon.svelte";
 
 
 </script>
@@ -10,7 +11,7 @@
     <details class="sidebutton">
     <summary>
         <!-- <svg viewBox="0 0 24 24"><path d="M20,2A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H6L2,22V4C2,2.89 2.9,2 4,2H20M11,6V9H8V11H11V14H13V11H16V9H13V6H11Z"></path></svg> -->
-        <p class="material-symbols-outlined">chat</p>
+        <Icon name="chat"/>
         {#if Object.values(chats).some((chat) => chat[2])}
             <div class="notif"></div>
         {/if}
@@ -65,8 +66,8 @@
     list-style: none;
     padding: 3px;
     transition: padding var(--animSpeed);
-    p {
-        color: var(--text_dark);
+    :global(svg) {
+        fill: var(--text_dark);
         font-size: 2em;
         margin: calc(16px - .5em) 2px;
     }
@@ -75,8 +76,8 @@
 #chat > .sidebutton > summary:hover {
     padding-right: 10px;
     background: var(--accent);
-    p {
-        color: var(--text_light);
+    :global(svg) {
+        fill: var(--text_light);
     }
 }
 

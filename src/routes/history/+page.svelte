@@ -2,6 +2,7 @@
 <script lang="ts">
     import { get_history } from "$lib/backends/connector.svelte";
     import GameEntry from "$lib/ui/gameEntry.svelte";
+    import Icon from "$lib/ui/icon.svelte";
 
     let options = $state({
         id: "",
@@ -42,10 +43,10 @@
 <div class="holder">
     <details>
     <summary>
-        <i class="material-symbols-outlined">filter_list</i>Filters 
-        <button class="rounded_button material-symbols-outlined" onclick={() => {options.page += 1; applyFilters()}}>keyboard_arrow_right</button>
+        <Icon name="filter"/>Filters 
+        <button class="rounded_button" onclick={() => {options.page += 1; applyFilters()}}><Icon name="right"/></button>
         <b>page: {options.page}</b>
-        <button class="rounded_button material-symbols-outlined" onclick={() => {if (options.page == 0) {return}; options.page -= 1; applyFilters()}}>keyboard_arrow_left</button>
+        <button class="rounded_button" onclick={() => {if (options.page == 0) {return}; options.page -= 1; applyFilters()}}><Icon name="left"/></button>
     </summary>
     <div class="filters">
     <label class="input_label">ID: <input type=text bind:value={options.id}/></label>
@@ -163,11 +164,18 @@
         margin: .25em 0;
         button {
             float: right;
-            margin: 0 0 0 .5rem
+            margin: 0 0 0 .5rem;
+            font-size: 1.5em;
         }
         b {
             float: right;
             margin: .25em 0 0 .5rem;
+        }
+
+        > :global(svg) {
+            display: inline-block;
+            font-size: 1.5em;
+            vertical-align: bottom;
         }
     }
 

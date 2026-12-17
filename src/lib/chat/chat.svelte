@@ -1,8 +1,10 @@
 
 <script lang="ts">
-    import { disconnect, leave_room } from "$lib/backends/connector.svelte";
+    import { leave_room } from "$lib/backends/connector.svelte";
     import { sendChat, chats } from "$lib/chat/chats.svelte";
 	import { tick } from 'svelte';
+
+    import Icon from "$lib/ui/icon.svelte"
 
     let {room, chat} = $props()
     let current_msg = $state("")
@@ -47,12 +49,12 @@
         {#if chat[2]}<div class="notif"></div>{/if}
         
         {#if chat[0] != 0}
-            <button class="close rounded_button material-symbols-outlined" onclick={() => {
+            <button class="close rounded_button" onclick={() => {
                 delete chats[room]
                 if (chat[0] == 1) {
                     leave_room(room)
                 }
-            }}>close</button>
+            }}><Icon name="close"/></button>
         {/if}
     </summary>
 </details>
@@ -68,7 +70,7 @@
             setTimeout(() => {this[0].focus()}, 10) //maintain focus on input
         }}>
         <input placeholder=">" bind:value={current_msg}/>
-        <button class="material-symbols-outlined rounded_button">Send</button>
+        <button class="rounded_button"><Icon name="send"/></button>
     </form> 
 </div>
 <style>

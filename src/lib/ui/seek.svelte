@@ -2,6 +2,7 @@
 
 <script lang="ts">
     import { acceptGame, get_rating, timeString } from "$lib/backends/connector.svelte"
+    import Icon from "./icon.svelte";
 
     let { seek } = $props()
     let ratingPromise = $state(get_rating(seek.p1))
@@ -12,9 +13,9 @@
 <button class="seek go_button" onclick={() => acceptGame(seek.id)}>
     <p>
         {#if seek.color == 1}
-            <i class="material-symbols-outlined" style="color:#FFF">Circle</i>
+            <Icon color="#FFF" name="circle"/>
         {:else if seek.color == 2}
-            <i class="material-symbols-outlined" style="color:#000">Circle</i>
+            <Icon color="#000" name="circle"/>
         {/if}
         {seek.p1}
     
@@ -29,16 +30,18 @@
     <p>
         {seek.size}s +{seek.halfkomi/2}k
         {#if seek.tourney}
-            <i class="material-symbols-outlined">Trophy</i>
+            <Icon name="trophy"/>
         {:else if !seek.rated}
-            <i class="material-symbols-outlined">Close</i>
+            <Icon name="close"/>
         {/if}
     </p>
     <p>{timeString(seek)}</p>
 </button>
 
 <style>
-    i {
+    p :global(svg) {
         font-size: 1.2em;
+        display: inline-block;
+        vertical-align: bottom;
     }
 </style>

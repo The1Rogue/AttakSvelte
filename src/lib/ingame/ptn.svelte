@@ -11,6 +11,7 @@
     import timeSound from "$lib/assets/time.mp3"
     import endSound from "$lib/assets/end.mp3"
     import { settings } from "$lib/theme.svelte";
+    import Icon from "$lib/ui/icon.svelte";
 
     const moveAudio = new Audio(moveSound)
     const endAudio = new Audio(endSound)
@@ -79,7 +80,7 @@
                     <p class={["pwhite", (game.currentPly() & 1) == 0 ? "active" : ""]}>{game.data.p1}</p>
                     <p class={["pblack", (game.currentPly() & 1) == 1 ? "active" : ""]}>{game.data.p2}</p>
                 {/if}
-                <i class="fill-primary material-symbols-outlined" onclick={() => showMenu = !showMenu}>menu</i>
+                <i onclick={() => showMenu = !showMenu}><Icon name="menu"/></i>
             </div>
 
             <div class="board" style={settings.threed.enabled ? "height: calc(100% - var(--head))" : ""}>
@@ -102,18 +103,18 @@
         <div>
             {#if game.data.color != 0}
             <div class="metabuttons">
-                <button class="material-symbols-outlined rounded_button" style:background={["", "#5397f4", "#9F7F00", ""][game.undoReq]} onclick={() => undoButton()}>undo</button>
-                <button class="material-symbols-outlined rounded_button" onclick={() => game.backend.resign(game)}>flag</button>
-                <button class="material-symbols-outlined rounded_button" style:background={["", "#5397f4", "#9F7F00", ""][game.drawReq]} onclick={() => drawButton()}>handshake</button>
-                <button class="material-symbols-outlined rounded_button" onclick={() => game.backend.give_time(game)}>more_time</button>
+                <button class="rounded_button" style:background={["", "#5397f4", "#9F7F00", ""][game.undoReq]} onclick={() => undoButton()}><Icon name="undo"/></button>
+                <button class="rounded_button" onclick={() => game.backend.resign(game)}><Icon name="flag"/></button>
+                <button class="rounded_button" style:background={["", "#5397f4", "#9F7F00", ""][game.drawReq]} onclick={() => drawButton()}><Icon name="handshake"/></button>
+                <button class="rounded_button" onclick={() => game.backend.give_time(game)}><Icon name="more_time"/></button>
             </div>
             {/if}
         </div>
 
         <div class={["ptn", small ? "small" : "large"]}>
             {#if small}
-                <button class="material-symbols-outlined rounded_button" onclick={() => game.reset()}>keyboard_double_arrow_left</button>
-                <button class="material-symbols-outlined rounded_button" onclick={() => game.undo()}>keyboard_arrow_left</button>
+                <button class="rounded_button" onclick={() => game.reset()}><Icon name="double_left"/></button>
+                <button class="rounded_button" onclick={() => game.undo()}><Icon name="left"/></button>
                 {#if game.currentView > 0}
                     <p class={["ply", "past", (((game.currentView + startply & 1) == 0) == game.currentView + startply <= 2) ? "white" : "black"]}>
                         &nbsp{(game.currentView + startply + 1 >> 1)}. {moveString(game.history[game.currentView - 1])}&nbsp
@@ -121,8 +122,8 @@
                 {:else}
                     <p class={["ply", "past", (game.currentView + startply & 1) == 1 ? "white" : "black"]}> &nbsp{(startply + 1) >> 1}. -&nbsp </p>
                 {/if}
-                <button class="material-symbols-outlined rounded_button" onclick={() => game.do()}>keyboard_arrow_right</button>
-                <button class="material-symbols-outlined rounded_button" onclick={() => game.goto(game.history.length)}>keyboard_double_arrow_right</button>
+                <button class="rounded_button" onclick={() => game.do()}><Icon name="right"/></button>
+                <button class="rounded_button" onclick={() => game.goto(game.history.length)}><Icon name="double_right"/></button>
             {:else}
                 {#each game.history as ply, i}
                     {#if (i + startply & 1) == 0}
@@ -253,6 +254,9 @@
             flex-grow: 1;
             margin: 2px;
             border-radius: .35em;
+        }
+        > .rounded_button {
+            font-size: 1.5em;
         }
     }
 

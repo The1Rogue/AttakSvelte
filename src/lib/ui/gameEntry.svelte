@@ -6,6 +6,7 @@
     import { Game } from "$lib/ingame/game.svelte";
     import { addGame } from "$lib/backends/connector.svelte";
     import { GameStateStrings, parseMove } from "$lib/backends/playtak_stable.svelte";
+    import Icon from "./icon.svelte";
     let { game, odd } = $props()
     
     let result = GameStateStrings.indexOf(game.result)
@@ -82,11 +83,9 @@
     </p>    
 
     {#if game.tournament == 1}
-        <p class="type material-symbols-outlined" title="Tournament">trophy</p>
+        <p class="type" title="Tournament"><Icon name="trophy"/></p>
     {:else if game.unrated == 1}
-        <p class="type material-symbols-outlined" title="Unrated">close</p>
-    {:else}
-        <!-- <p class="type material-symbols-outlined" title="Rated">star</p> -->
+        <p class="type" title="Unrated"><Icon name="close"/></p>
     {/if}
 </div>
 

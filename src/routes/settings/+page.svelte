@@ -7,6 +7,7 @@
     import { ACTIVE_BACKEND } from "$lib/backends/connector.svelte"
     import { Canvas } from "@threlte/core";
     import Miniboard3d from "$lib/ingame/miniboard3d.svelte";
+    import Icon from "$lib/ui/icon.svelte";
 
     let oldPass = $state("")
     let newPass = $state("")
@@ -95,18 +96,14 @@
         <h2>Settings</h2>
 
         <label>Animation speed <div><input style="" type="range" min=0 max=500 step=25 bind:value={settings.animation_speed}/> {settings.animation_speed}ms</div></label>
-        <label>Fast inputs <div class="material-symbols-outlined" title="use ptn ninja style fast inputs.
-allows for faster moves, but is more prone to misclicks"><input type="checkbox" bind:checked={settings.fast_moves}/> help</div></label>
+        <label>Fast inputs <div title="use ptn ninja style fast inputs.
+allows for faster moves, but is more prone to misclicks"><input type="checkbox" bind:checked={settings.fast_moves}/><Icon name="help"/></div></label>
 
         <details>
             <summary>3D settings</summary>
             <label>Enable 3D <input type="checkbox" bind:checked={settings.threed.enabled}/></label>
             <label>Fov <div><input style="" type="range" min=0 max=120 step=5 bind:value={settings.threed.fov}/> {settings.threed.fov}°</div></label>
         </details>
-
-    
-
-        <!-- <Settings settings={settings} /> -->
     </div>
 
 
@@ -167,12 +164,17 @@ allows for faster moves, but is more prone to misclicks"><input type="checkbox" 
     details, .presets {
         border: 2px solid var(--primary);
         border-radius: .5em;
-        margin: .5em;
+        margin: .5em .25em;
+    }
+    .presets {
         padding: .25em .5em; 
     }
 
     summary {
         list-style: none;
+        background: var(--ui);
+        padding: .25em .5em;
+        border-radius: .5em;
     }
 
     details::details-content {
@@ -194,6 +196,12 @@ allows for faster moves, but is more prone to misclicks"><input type="checkbox" 
         input[type=range] {
             height: 100%;
             vertical-align:-.5em;
+        }
+
+        :global(svg) {
+            display: inline-block;
+            font-size: 1.5em;
+            margin: 0 .5em;
         }
     }
 

@@ -13,6 +13,7 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
     import { addDirect } from '$lib/chat/chats.svelte';
+    import Icon from '$lib/ui/icon.svelte';
 
 
 	let { children } = $props();
@@ -89,54 +90,54 @@
 		<div style="flex-grow: 1"></div>
 
 		<details onfocusout={() => {if (!this.matches(":focus-within")) this.open = false}}>
-			<summary class=material-symbols-outlined>group</summary>
+			<summary class="headbutton"><Icon name="group"/></summary>
 			<div class="float online">
 				{#each ACTIVE_BACKEND.online as user}
 					{#if user != ACTIVE_BACKEND.username}
 						<div>
 							<p>{user}</p>
-							<button class="material-symbols-outlined" onclick={() => addDirect(user)}>chat_add_on</button>
-							<button class="material-symbols-outlined" onclick={() => challenge(user)}>swords</button>
+							<button onclick={() => addDirect(user)}><Icon name="chat_add"/></button>
+							<button onclick={() => challenge(user)}><Icon name="swords"/></button>
 						</div>
 					{/if}
 				{/each}
 			</div>
 		</details>
 
-		<a href="/history" class="headbutton material-symbols-outlined" title="settings">
-				cloud
+		<a href="/history" class="headbutton" title="settings">
+				<Icon name="cloud"/>
 		</a>
 
-		<a href="/settings" class="headbutton material-symbols-outlined" title="settings">
-				settings
+		<a href="/settings" class="headbutton" title="settings">
+				<Icon name="settings"/>
 		</a>
 
 		<button onclick={disconnect}>
 				{ACTIVE_BACKEND.username}
 		</button>
 	{:else}
-		<button onclick={() => menu = !menu} class="material-symbols-outlined">menu</button>
+		<button class="headbutton" onclick={() => menu = !menu}><Icon name="menu"/></button>
 	{/if}
 </header>
 {#if menu && w <= 500}
 <div class=menu>
 	<details>
-		<summary><i class=material-symbols-outlined>group</i> Online Players</summary>
+		<summary><Icon name="group"/> Online Players</summary>
 		<div class="online">
 			{#each ACTIVE_BACKEND.online as user}
 				{#if user != ACTIVE_BACKEND.username}
 					<div>
 						<p>{user}</p>
-						<button class="material-symbols-outlined" onclick={() => addDirect(user)}>chat_add_on</button>
-						<button class="material-symbols-outlined" onclick={() => challenge(user)}>swords</button>
+						<button onclick={() => addDirect(user)}><Icon name="chat_add"/></button>
+						<button onclick={() => challenge(user)}><Icon name="swords"/></button>
 					</div>
 				{/if}
 			{/each}
 		</div>
 	</details>
-	<button onclick={() => {goto("/history"); menu=false}}><i class="material-symbols-outlined">cloud</i> games database</button>
-	<button onclick={() => {goto("/settings"); menu=false}}><i class="material-symbols-outlined">settings</i> settings</button>
-	<button onclick={() => {disconnect(); menu=false}}><i class="material-symbols-outlined">logout</i> log out</button>
+	<button onclick={() => {goto("/history"); menu=false}}><Icon name="cloud"/> games database</button>
+	<button onclick={() => {goto("/settings"); menu=false}}><Icon name="settings"/> settings</button>
+	<button onclick={() => {disconnect(); menu=false}}><Icon name="logout"/> log out</button>
 </div>
 {/if}
 
@@ -146,9 +147,8 @@
 
 <div class="tabs">
 	{#if page.url.pathname != "/game" && Object.keys(games).length > 0}
-		<a class="boardpopup material-symbols-outlined" href="/game">
-				<!-- <svg class="navicon" viewBox="0 0 24 24"><path d="M19 17H22V19H19V22H17V19H14V17H17V14H19V17M8 16H12V12H8V16M12 12H16V8H12V12M2 2V22H13.54C13 21.42 12.63 20.74 12.36 20H8V16H4V12H8V8H4V4H8V8H12V4H16V8H20V12.36C20.74 12.63 21.42 13 22 13.54V2H2Z"></path></svg> -->
-				grid_on
+		<a class="boardpopup" href="/game">
+				<Icon name="grid"/>
 		</a>
 	{/if}
 
@@ -156,7 +156,7 @@
 	<!-- {#if true} -->
 		<div class="outgoingseek" onclick={() => ACTIVE_BACKEND.removeSeek()}>
 			<p>&nbsp{ACTIVE_BACKEND.outgoingSeek.p2} {ACTIVE_BACKEND.outgoingSeek.size}s +{ACTIVE_BACKEND.outgoingSeek.halfkomi / 2} komi {timeString(ACTIVE_BACKEND.outgoingSeek)}&nbsp</p>
-			<em class="material-symbols-outlined">progress_activity</em>
+			<Icon name="throbber"/>
 		</div>
 	{/if}
 </div>
@@ -206,6 +206,10 @@ header {
 	gap: 1vw;
 }
 
+.headbutton {
+	font-size: 1.5em;
+}
+
 header > * {
 	display: flex;
 	padding: 0 1vw;
@@ -243,10 +247,16 @@ header > * {
 		border: none;
 		padding: 5px 10px;
 		background: none;
+		font-size: 24px;
 		&:hover {
 			background: var(--accent);
 		}
 	}
+}
+
+summary {
+	list-style: none;
+	text-align: center;
 }
 
 .menu {
@@ -263,13 +273,10 @@ header > * {
 		border: none;
 		padding: .75em;
 		font-size: 1.2em;
-		summary {
-			list-style: none;
-			text-align: center;
-		}
-
-		i {
+		:global(svg) {
+			display: inline-block;
 			vertical-align: middle;
+			font-size: 1.25em;
 		}
 	}
 	> *:hover {
@@ -325,14 +332,18 @@ header > :not(div):hover {
 	padding: 3px;
 	border-radius: 0 5px 5px 0;
 	transition: padding var(--animSpeed);
-	color: var(--text_dark);
 	font-size: 2rem;
+	:global(svg) {
+		fill: var(--text_dark);
+	}
 }
 
 .boardpopup:hover {
 	background: var(--accent);
 	padding-left: 10px;
-	color: var(--text_light);
+	:global(svg) {
+		fill: var(--text_light);
+	}
 }
 
 .outgoingseek {
@@ -360,11 +371,16 @@ header > :not(div):hover {
 		> p {
 			max-width: 20rem;
 		}
+		:global(svg) {
+			fill: var(--text_light);
+		}
 	}
-	em {
+	:global(svg) {
+		fill: var(--text_dark);
+		display: inline-block;
+		vertical-align:top;
 		padding: 3px;
 		font-size: 2rem;
-		color: inherit;
 		animation: 2s ease-in-out 1s infinite normal none running rotate;
 	}
 }
