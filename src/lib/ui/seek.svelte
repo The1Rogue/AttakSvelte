@@ -34,6 +34,9 @@
         {:else if !seek.rated}
             <Icon name="close"/>
         {/if}
+        {#if seek.opening == 2}
+            <Icon name="dbs"/>
+        {/if}
     </p>
     <p>{timeString(seek)}</p>
 </button>
