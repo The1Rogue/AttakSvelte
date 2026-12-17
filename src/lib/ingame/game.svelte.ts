@@ -779,7 +779,8 @@ export class Game {
                     this.pieces[this.selectedPile[this.totals]].selected = true
                 }
 
-                let l = this.board[idx].length
+                let offset = this.selectedPile.filter((i) => this.pieces[i].position == idx).length
+                let l = this.board[idx].length + offset
                 if (idx == this.startingTile) {
                     l = this.totals
                     this.delta = Direction.None

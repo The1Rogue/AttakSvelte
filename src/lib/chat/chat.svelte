@@ -28,6 +28,7 @@
 		if (div.offsetHeight + div.scrollTop > div.scrollHeight - 20) {
 			tick().then(() => {
 				div.scrollTo(0, div.scrollHeight);
+                chat[2] = false
 			});
 		}
     })
