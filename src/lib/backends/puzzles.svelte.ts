@@ -21,7 +21,7 @@ class PuzzleBackend implements GameBackend {
             if (l == puzzle.moves.length) {
                 game.end(game.data.color + 3)
             } else {
-                game.addMove(puzzle.moves[l])
+                setTimeout(() => game.addMove(puzzle.moves[l]), 500)
             }
         } else {
             game.undoReq |= 1

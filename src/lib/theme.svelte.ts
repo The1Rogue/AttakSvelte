@@ -254,7 +254,7 @@ const defaultSettings: Settings = {
         fov: 50
     },
     animation_speed: 150,
-    fast_moves: false,
+    fast_moves: true,
 }
 
 

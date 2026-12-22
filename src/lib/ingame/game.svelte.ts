@@ -267,6 +267,12 @@ export class Game {
     }
 
     sendMove(move: number) {
+        this.selectedPile.length = 0
+        this.delta = Direction.None
+        this.totals = 0
+        this.drops = 0
+        this.state = State.None
+
         this.timerupdate = Date.now()
         this.currentView++
         this.history.push(move)
@@ -478,7 +484,38 @@ export class Game {
             })
         }
         this.selectedPile.length = 0
+        this.delta = Direction.None
+        this.totals = 0
+        this.drops = 0
         this.state = State.None
+    }
+
+    pileBack(idx: number) {
+        let distance = (((this.drops & 0x7F) * 0x204081 & 0x1111111) % 0xF) + (this.drops >> 7)
+        let currentTile = this.startingTile + this.delta * distance
+
+
+        while (currentTile != idx) {
+            if ((this.drops & (1 << (this.selectedPile.length - this.totals))) != 0) {
+                currentTile -= this.delta
+                this.drops &= this.drops - 1
+            }
+            this.totals -= 1
+            this.pieces[this.selectedPile[this.totals]].selected = true
+        }
+
+        let offset = this.selectedPile.filter((i) => this.pieces[i].position == idx).length
+        let l = this.board[idx].length + offset
+        if (idx == this.startingTile) {
+            l = this.totals
+            this.delta = Direction.None
+        }
+
+        for (let i = this.totals; i < this.selectedPile.length; i++) {
+            this.pieces[this.selectedPile[i]].position = idx
+            this.pieces[this.selectedPile[i]].height = l + i - this.totals
+        }
+
     }
 
     moveAndDrop(): boolean {
@@ -510,7 +547,6 @@ export class Game {
         this.totals += 1
         this.drops |= 1 << (this.selectedPile.length - this.totals)
         if (this.totals == this.selectedPile.length) {
-            this.state = State.None
             this.board[this.startingTile] = this.board[this.startingTile].slice(0, -this.totals)
             for (let i of this.selectedPile) {
                 this.board[this.pieces[i].position].push(i)
@@ -527,9 +563,16 @@ export class Game {
 
     clickReserve(type: PieceType) {
         if (!this.canPlay()) {return;}
+        
+        if (this.state == State.Reserve) {
+            if (type == PieceType.Flat && this.pieces[this.selectedPile[0]].type != PieceType.Cap) {
+                type = PieceType.Wall
+            }
 
-        if (this.state == State.Reserve && this.pieces[this.selectedPile[0]].type == PieceType.Flat) {
-            type = PieceType.Wall
+            if (type == this.pieces[this.selectedPile[0]].type) {
+                this.deselect()
+                return
+            }
         }
         this.deselect()
 
@@ -592,9 +635,6 @@ export class Game {
             this.state = State.Pile
             this.selectedPile = pile.slice(-this.data.size)
             this.startingTile = idx
-            this.totals = 0
-            this.drops = 0
-            this.delta = Direction.None
             for (let i of this.selectedPile) {
                 this.pieces[i].selected = true
             }
@@ -614,7 +654,6 @@ export class Game {
                         this.reserve_flats[i & 1] -= 1
                     }
                 })
-                this.state = State.None
 
                 //move encoding gets funky with this, but we can assume if theres more theyll all be flats, which will cause correct move serialization
                 this.sendMove((this.pieces[this.selectedPile[0]].type << 6) | idx)
@@ -626,8 +665,6 @@ export class Game {
                 this.state = State.Pile
                 this.selectedPile = pile.slice(-this.data.size)
                 this.startingTile = idx
-                this.totals = 0
-                this.drops = 0
                 this.selectedPile.forEach((i, h) => {this.pieces[i].selected = true})
             }
         }
@@ -637,20 +674,20 @@ export class Game {
             let distance = (((this.drops & 0x7F) * 0x204081 & 0x1111111) % 0xF) + (this.drops >> 7)
             let currentTile = this.startingTile + this.delta * distance
 
+            let diff = idx - this.startingTile
+            let d = this.delta == Direction.None ? 0 : diff / this.delta
+
             if (idx == currentTile && this.delta == Direction.None) {
                 this.pieces[this.selectedPile[this.totals]].selected = false
                 this.totals += 1
                 if (this.selectedPile.length == this.totals) {
-                    this.state = State.None
-                    this.totals = 0
-                    this.selectedPile = []
+                    this.deselect()
                 }
 
             } else if (idx == currentTile) {
                 this.pieces[this.selectedPile[this.totals]].selected = false
                 this.totals += 1
                 if (this.totals == this.selectedPile.length) {
-                    this.state = State.None
                     this.board[this.startingTile] = this.board[this.startingTile].slice(0, -this.totals)
                     for (let i of this.selectedPile) {
                         this.pieces[i].height = this.board[this.pieces[i].position].length
@@ -667,10 +704,11 @@ export class Game {
             } else if (this.delta == Direction.None && [1,8,-1,-8].includes(idx - this.startingTile)) {
                 this.delta = idx - this.startingTile
                 if (!this.moveAndDrop()) {
-                    this.delta = Direction.None
                     this.deselect()
                 }
 
+            } else if ((d < 8) && (d >= 0) && (d % 1 == 0) && (d < distance)) {
+                this.pileBack(idx)
             } else {
                 //invalid position
                 this.deselect()
@@ -709,7 +747,17 @@ export class Game {
                 this.board[idx].push(id)
                 this.pieces[id].position = idx
                 this.pieces[id].height = 0
+                return
             }
+
+            this.state = State.Pile
+            this.selectedPile = pile.slice(-this.data.size)
+            this.startingTile = idx
+            this.totals = this.selectedPile.length - 1
+            this.delta = Direction.None
+            this.pieces[this.selectedPile[this.totals]].selected = true
+
+
         } else if (this.state == State.Reserve) {
             this.deselect()
         } else if (this.state == State.Pile) {
@@ -752,27 +800,7 @@ export class Game {
                 }
 
             } else if ((d < 8) && (d >= 0) && (d % 1 == 0) && (d < distance)) { //its inline
-                while (currentTile != idx) {
-                    if ((this.drops & (1 << (this.selectedPile.length - this.totals))) != 0) {
-                        currentTile -= this.delta
-                        this.drops &= this.drops - 1
-                    }
-                    this.totals -= 1
-                    this.pieces[this.selectedPile[this.totals]].selected = true
-                }
-
-                let offset = this.selectedPile.filter((i) => this.pieces[i].position == idx).length
-                let l = this.board[idx].length + offset
-                if (idx == this.startingTile) {
-                    l = this.totals
-                    this.delta = Direction.None
-                }
-
-                for (let i = this.totals; i < this.selectedPile.length; i++) {
-                    this.pieces[this.selectedPile[i]].position = idx
-                    this.pieces[this.selectedPile[i]].height = l + i - this.totals
-                }
-
+                this.pileBack(idx)
             } else {
                 this.deselect()
             }
