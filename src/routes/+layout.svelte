@@ -112,9 +112,11 @@
 				<Icon name="settings"/>
 		</a>
 
-		<button onclick={disconnect}>
-				{ACTIVE_BACKEND.username}
-		</button>
+		{#if ACTIVE_BACKEND.connected}
+			<a href="/profile" style="font-size:.85em">
+					{ACTIVE_BACKEND.username}
+			</a>
+		{/if}
 	{:else}
 		<button class="headbutton" onclick={() => menu = !menu}><Icon name="menu"/></button>
 	{/if}
@@ -137,7 +139,9 @@
 	</details>
 	<button onclick={() => {goto("/history"); menu=false}}><Icon name="cloud"/> games database</button>
 	<button onclick={() => {goto("/settings"); menu=false}}><Icon name="settings"/> settings</button>
-	<button onclick={() => {disconnect(); menu=false}}><Icon name="logout"/> log out</button>
+	{#if ACTIVE_BACKEND.connected}
+		<button onclick={() => {goto("/profile"); menu=false}}><Icon name="person"/> profile</button>
+	{/if}
 </div>
 {/if}
 

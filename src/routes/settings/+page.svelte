@@ -96,8 +96,12 @@
         <h2>Settings</h2>
 
         <label>Animation speed <div><input style="" type="range" min=0 max=500 step=25 bind:value={settings.animation_speed}/> {settings.animation_speed}ms</div></label>
-        <label>Fast inputs <div title="use ptn ninja style fast inputs.
-allows for faster moves, but is more prone to misclicks"><input type="checkbox" bind:checked={settings.fast_moves}/><Icon name="help"/></div></label>
+        <!-- <label>Fast inputs <div title="use ptn ninja style fast inputs.
+allows for faster moves, but is more prone to misclicks"><input type="checkbox" bind:checked={settings.fast_moves}/><Icon name="help"/></div></label> -->
+
+        <label>Fast inputs <div class="fastplacehelp"><input type="checkbox" bind:checked={settings.fast_moves}/>
+            <Icon name="help"/></div></label>
+
 
         <details>
             <summary>3D settings</summary>
@@ -132,6 +136,22 @@ allows for faster moves, but is more prone to misclicks"><input type="checkbox" 
 </div>
 
 <style>
+    .fastplacehelp{
+        position: relative;   
+        &:hover::before {
+            content: "allow placements without selecting the reserves. allows for faster moves, but is more prone to misclicks";
+            pointer-events: none;
+            background: var(--ui);
+            padding: .25em .5em;
+            border-radius: .5em;
+            border: solid 1px var(--primary);
+            top: 100%;
+            right: 0;
+            width: 18em;
+            position: absolute;
+        }
+    }
+
     .settings {
         display: flex;
         flex-direction: column;

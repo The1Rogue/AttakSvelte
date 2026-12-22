@@ -14,7 +14,8 @@
         size: "",
         komi: "",
         date: "",
-        page: 0
+        page: 0,
+        limit: 50,
     })
 
     let startDate = $state("")
