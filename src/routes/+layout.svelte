@@ -23,8 +23,6 @@
 	}
 
 	let w = $state(1)
-	let menu = $state(false)
-
 
 	function challenge(user: String) {
 		let t = localStorage.getItem("seekSettings")
@@ -38,6 +36,9 @@
 		}
 		goto("/newGame")
 	}
+
+	let onlineElement = $state(undefined)
+	let menuElement = $state(undefined)
 	
 </script>
 
@@ -84,12 +85,11 @@
 >
 <header>
 	<a href="/"><img src={favicon} alt="logo"/><h1>Attak</h1></a>
-	<!-- <a href="/"><img src={logo} alt="logo"/></a> -->
 
 	{#if w > 500}
 		<div style="flex-grow: 1"></div>
 
-		<details onfocusout={() => {if (!this.matches(":focus-within")) this.open = false}}>
+		<details bind:this={onlineElement} onfocusout={() => {if (!onlineElement.matches(":focus-within")) onlineElement.open = false}}>
 			<summary class="headbutton"><Icon name="group"/></summary>
 			<div class="float online">
 				{#each ACTIVE_BACKEND.online as user}
@@ -118,32 +118,34 @@
 			</a>
 		{/if}
 	{:else}
-		<button class="headbutton" onclick={() => menu = !menu}><Icon name="menu"/></button>
+		<details bind:this={menuElement}
+			onfocusout={() => {if (!menuElement.matches(":focus-within")) menuElement.open = false}}
+			class="headbutton">
+			<summary><Icon name="menu"/></summary>
+			<div class="menu">
+				<details>
+					<summary><Icon name="group"/> Online Players</summary>
+					<div class="online">
+						{#each ACTIVE_BACKEND.online as user}
+							{#if user != ACTIVE_BACKEND.username}
+								<div>
+									<p>{user}</p>
+									<button onclick={() => addDirect(user)}><Icon name="chat_add"/></button>
+									<button onclick={() => challenge(user)}><Icon name="swords"/></button>
+								</div>
+							{/if}
+						{/each}
+					</div>
+				</details>
+				<a href="/history"><Icon name="cloud"/> games database</a>
+				<a href="/settings"><Icon name="settings"/> settings</a>
+				{#if ACTIVE_BACKEND.connected}
+					<a href="/profile"><Icon name="person"/> profile</a>
+				{/if}
+			</div>
+		</details>
 	{/if}
 </header>
-{#if menu && w <= 500}
-<div class=menu>
-	<details>
-		<summary><Icon name="group"/> Online Players</summary>
-		<div class="online">
-			{#each ACTIVE_BACKEND.online as user}
-				{#if user != ACTIVE_BACKEND.username}
-					<div>
-						<p>{user}</p>
-						<button onclick={() => addDirect(user)}><Icon name="chat_add"/></button>
-						<button onclick={() => challenge(user)}><Icon name="swords"/></button>
-					</div>
-				{/if}
-			{/each}
-		</div>
-	</details>
-	<button onclick={() => {goto("/history"); menu=false}}><Icon name="cloud"/> games database</button>
-	<button onclick={() => {goto("/settings"); menu=false}}><Icon name="settings"/> settings</button>
-	{#if ACTIVE_BACKEND.connected}
-		<button onclick={() => {goto("/profile"); menu=false}}><Icon name="person"/> profile</button>
-	{/if}
-</div>
-{/if}
 
 <div class="mainbody">
 	{@render children()}
@@ -266,17 +268,19 @@ summary {
 .menu {
 	position: absolute;
 	top: 50px;
-	width: 100%;
+	left: 0;
+	width: 100vw;
 	z-index: 101;
 	display: flex;
 	flex-direction: column;
 	height: 100%;
 	> * {
+		text-align: center;
 		background: var(--accent);
 		color: var(--text_light);
 		border: none;
 		padding: .75em;
-		font-size: 1.2em;
+		font-size: .75em;
 		:global(svg) {
 			display: inline-block;
 			vertical-align: middle;
