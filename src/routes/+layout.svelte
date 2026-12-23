@@ -119,7 +119,7 @@
 		{/if}
 	{:else}
 		<details bind:this={menuElement}
-			onfocusout={() => {if (!menuElement.matches(":focus-within")) menuElement.open = false}}
+			// onfocusout={() => {if (!menuElement.matches(":focus-within")) menuElement.open = false}}
 			class="headbutton">
 			<summary><Icon name="menu"/></summary>
 			<div class="menu">
