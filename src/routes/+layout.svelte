@@ -5,7 +5,7 @@
 	import '$lib/assets/global.css'
 
 	import Chat from '$lib/chat/chatTab.svelte';
-	import { toasts } from '$lib/ui/toast.svelte';
+	import { addToast, toasts } from '$lib/ui/toast.svelte';
 	import { theme, settings, colorString } from "$lib/theme.svelte"
 	import { ACTIVE_BACKEND, connect, disconnect, games, isConnected, timeString } from "$lib/backends/connector.svelte"
 
@@ -37,9 +37,6 @@
 		goto("/newGame")
 	}
 
-	let onlineElement = $state(undefined)
-	let menuElement = $state(undefined)
-	
 </script>
 
 <svelte:window bind:outerWidth={w}/>
@@ -89,13 +86,13 @@
 	{#if w > 500}
 		<div style="flex-grow: 1"></div>
 
-		<details bind:this={onlineElement} onfocusout={() => {if (!onlineElement.matches(":focus-within")) onlineElement.open = false}}>
+		<details onfocusout={(e) => {if (!e.currentTarget.contains(e.relatedTarget)) {e.currentTarget.open = false}}}>
 			<summary class="headbutton"><Icon name="group"/></summary>
 			<div class="float online">
 				{#each ACTIVE_BACKEND.online as user}
 					{#if user != ACTIVE_BACKEND.username}
 						<div>
-							<p>{user}</p>
+							<p tabindex="0">{user}</p>
 							<button onclick={() => addDirect(user)}><Icon name="chat_add"/></button>
 							<button onclick={() => challenge(user)}><Icon name="swords"/></button>
 						</div>
@@ -118,8 +115,8 @@
 			</a>
 		{/if}
 	{:else}
-		<details bind:this={menuElement}
-			// onfocusout={() => {if (!menuElement.matches(":focus-within")) menuElement.open = false}}
+		<details
+			onfocusout={(e) => {if (!e.currentTarget.contains(e.relatedTarget)) {e.currentTarget.open = false}}}
 			class="headbutton">
 			<summary><Icon name="menu"/></summary>
 			<div class="menu">
@@ -129,7 +126,7 @@
 						{#each ACTIVE_BACKEND.online as user}
 							{#if user != ACTIVE_BACKEND.username}
 								<div>
-									<p>{user}</p>
+									<p tabindex="0">{user}</p>
 									<button onclick={() => addDirect(user)}><Icon name="chat_add"/></button>
 									<button onclick={() => challenge(user)}><Icon name="swords"/></button>
 								</div>
