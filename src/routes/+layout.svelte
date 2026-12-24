@@ -134,10 +134,10 @@
 						{/each}
 					</div>
 				</details>
-				<a href="/history"><Icon name="cloud"/> games database</a>
-				<a href="/settings"><Icon name="settings"/> settings</a>
+				<a tabindex="0" href="/history"><Icon name="cloud"/> games database</a>
+				<a tabindex="0" href="/settings"><Icon name="settings"/> settings</a>
 				{#if ACTIVE_BACKEND.connected}
-					<a href="/profile"><Icon name="person"/> profile</a>
+					<a tabindex="0" href="/profile"><Icon name="person"/> profile</a>
 				{/if}
 			</div>
 		</details>
